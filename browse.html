@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix</title>
+  <meta name="description" content="Watch Netflix movies and TV shows online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/browse.css" />
+</head>
+<body class="browse-page">
+
+  <!-- ── Navbar ───────────────────────────────── -->
+  <nav class="navbar" id="browse-navbar">
+    <div class="navbar-left">
+      <a href="index.html" class="netflix-logo" aria-label="Netflix Home">
+        <svg height="28" viewBox="0 0 111 30" fill="#E50914" xmlns="http://www.w3.org/2000/svg">
+          <path d="M105.06 28.79c-3.41.95-6.86 1.99-10.35 3.04l-8.1-21.53v21.36c-3.41.82-6.5 1.63-9.41 2.37V0h8.98l9.48 25.11V0h9.4v28.79zM64.67 0v30c-3.06 0-6.11.04-9.06.08V0h9.06zM40.7 3.14V30c-3.05-.08-6.09-.18-9.07-.3V3.14h-6.72V0h22.59v3.14H40.7zM15.3 27.78c-3.17-.3-6.42-.65-9.6-1.08V14.48L.78 0h9.88l3.33 10.84L17.32 0h9.88L22.01 14.13v12.3c-2.26-.21-4.5-.44-6.71-.65z"/>
+        </svg>
+      </a>
+      <div class="navbar-links">
+        <a href="browse.html" class="active" id="nav-home">Home</a>
+        <a href="#" id="nav-tvshows">TV Shows</a>
+        <a href="#" id="nav-movies">Movies</a>
+        <a href="#" id="nav-new">New &amp; Popular</a>
+        <a href="#" id="nav-mylist">My List</a>
+        <a href="#" id="nav-browse-lang">Browse by Languages</a>
+      </div>
+    </div>
+
+    <div class="navbar-right">
+      <!-- Search -->
+      <div class="navbar-search" id="navbar-search">
+        <button class="search-btn" id="search-toggle-btn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+        <div class="search-input-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0;opacity:0.6">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="search-input" placeholder="Titles, people, genres" aria-label="Search titles" />
+        </div>
+      </div>
+
+      <!-- Kids -->
+      <a href="#" id="nav-kids" style="font-size:0.8rem;font-weight:600;color:var(--text-white);">KIDS</a>
+
+      <!-- Notification -->
+      <button class="nav-icon-btn" aria-label="Notifications" id="notif-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="notification-dot"></span>
+      </button>
+
+      <!-- Profile -->
+      <div class="profile-wrapper" id="profile-wrapper">
+        <div class="profile-avatar" id="profile-avatar">U</div>
+        <svg class="profile-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+        <div class="profile-dropdown" id="profile-dropdown">
+          <div class="profile-dropdown-item avatar-row">
+            <div class="profile-avatar" style="width:32px;height:32px;">U</div>
+            <span id="profile-email-label">User</span>
+          </div>
+          <div class="profile-dropdown-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Manage Profiles
+          </div>
+          <div class="profile-dropdown-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M21 12h-1M4 12H3M12 21v-1M12 4V3"/></svg>
+            Account
+          </div>
+          <div class="profile-dropdown-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Help Centre
+          </div>
+          <div class="profile-dropdown-divider"></div>
+          <div class="profile-dropdown-item" id="signout-btn" data-action="signout">
+            Sign out of Netflix
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero Banner ───────────────────────────── -->
+  <section class="hero-banner" id="hero-banner">
+
+    <!-- Slide 1 -->
+    <div class="hero-slide active" id="hero-slide-0">
+      <img class="hero-slide-img" src="assets/images/hero_banner_1.png" alt="Featured"
+           onerror="this.style.display='none';this.parentElement.classList.add('hero-grad-1')" />
+    </div>
+    <!-- Slide 2 -->
+    <div class="hero-slide" id="hero-slide-1">
+      <div style="position:absolute;inset:0;" class="hero-grad-2"></div>
+    </div>
+    <!-- Slide 3 -->
+    <div class="hero-slide" id="hero-slide-2">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,#0a0a0a,#1a0000,#3d0000);"></div>
+    </div>
+
+    <div class="hero-gradient-left"></div>
+    <div class="hero-gradient-bottom"></div>
+
+    <div class="hero-content">
+      <div class="hero-meta">
+        <span class="hero-match" id="hero-match">97% Match</span>
+        <span class="hero-rating-badge" id="hero-rating">TV-MA</span>
+        <span class="hero-year" id="hero-year">2024</span>
+      </div>
+      <h1 class="hero-title-text" id="hero-title">Dark Meridian</h1>
+      <p class="hero-description" id="hero-desc">
+        A rogue intelligence agent uncovers a global conspiracy that reaches the highest levels of government. With allies compromised and nowhere to turn, she must use every skill in her arsenal to expose the truth — or die trying.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn btn-white btn-lg" id="hero-play-btn" data-hero-play data-id="1">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Play
+        </button>
+        <button class="btn btn-gray btn-lg" id="hero-info-btn" data-hero-info data-id="1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          More Info
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-maturity" id="hero-maturity">
+      <span id="hero-maturity-badge">TV-MA</span>
+    </div>
+
+    <div class="hero-indicators" id="hero-indicators">
+      <div class="hero-dot active" data-slide="0"></div>
+      <div class="hero-dot" data-slide="1"></div>
+      <div class="hero-dot" data-slide="2"></div>
+    </div>
+
+  </section>
+
+  <!-- ── Content Rows (built by JS) ───────────── -->
+  <div class="rows-container" id="rows-container"></div>
+
+  <!-- ── Detail Modal ──────────────────────────── -->
+  <div class="modal-overlay" id="detail-modal" role="dialog" aria-modal="true" aria-label="Title details">
+    <div class="modal">
+      <div class="modal-hero">
+        <img class="modal-hero-img" src="" alt="" />
+        <div class="modal-hero-gradient"></div>
+        <button class="modal-close" id="modal-close-btn" onclick="closeModal()" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+        <div class="modal-hero-content">
+          <h2 class="modal-title" id="modal-title"></h2>
+          <div class="modal-actions">
+            <button class="btn btn-white btn-md" data-action="modal-play" id="modal-play-btn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Play
+            </button>
+            <button class="btn btn-gray btn-md" id="modal-list-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              My List
+            </button>
+            <button class="btn btn-gray btn-md" id="modal-like-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/>
+                <path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;">
+          <div style="flex:1.5;min-width:0;">
+            <div class="modal-meta">
+              <span class="modal-match" id="modal-match"></span>
+              <span class="modal-year"  id="modal-year"></span>
+              <span class="modal-rating" id="modal-rating"></span>
+              <span class="modal-duration" id="modal-duration"></span>
+            </div>
+            <p class="modal-synopsis" id="modal-synopsis"></p>
+          </div>
+          <div style="flex:1;min-width:160px;">
+            <p class="modal-cast">
+              <span style="color:var(--text-muted);">Cast: </span>
+              <span id="modal-cast-list"></span>
+            </p>
+            <p class="modal-genres" style="margin-top:8px;">
+              <span style="color:var(--text-muted);">Genres: </span>
+              <span id="modal-genre-list"></span>
+            </p>
+          </div>
+        </div>
+
+        <div class="modal-similar">
+          <h3>More Like This</h3>
+          <div class="similar-grid" id="similar-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="data/content.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/browse.js"></script>
+  <script>
+    // Profile personalisation
+    const user = JSON.parse(localStorage.getItem('netflixUser') || '{}');
+    if (user.email) {
+      const label = document.getElementById('profile-email-label');
+      const avatar = document.getElementById('profile-avatar');
+      if (label) label.textContent = user.email;
+      if (avatar) avatar.textContent = user.email[0].toUpperCase();
+    }
+
+    document.getElementById('signout-btn')?.addEventListener('click', () => {
+      localStorage.removeItem('netflixLoggedIn');
+      window.location.href = 'index.html';
+    });
+
+    document.getElementById('modal-list-btn')?.addEventListener('click', () => {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = 'Added to My List';
+      document.getElementById('toast-container').appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    });
+  </script>
+</body>
+</html>

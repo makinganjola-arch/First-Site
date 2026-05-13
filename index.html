@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix – Watch TV Shows Online, Watch Movies Online</title>
+  <meta name="description"
+    content="Watch Netflix movies & TV shows online or stream right to your smart TV, game console, PC, Mac, mobile, tablet and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+
+<body>
+
+  <!-- ── Navbar ─────────────────────────────── -->
+  <nav class="navbar" id="main-navbar">
+    <a href="index.html" class="netflix-logo" aria-label="Netflix Home">
+      <svg height="32" viewBox="0 0 111 30" fill="#E50914" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M105.06 28.79c-3.41.95-6.86 1.99-10.35 3.04l-8.1-21.53v21.36c-3.41.82-6.5 1.63-9.41 2.37V0h8.98l9.48 25.11V0h9.4v28.79zM64.67 0v30c-3.06 0-6.11.04-9.06.08V0h9.06zM40.7 3.14V30c-3.05-.08-6.09-.18-9.07-.3V3.14h-6.72V0h22.59v3.14H40.7zM15.3 27.78c-3.17-.3-6.42-.65-9.6-1.08V14.48L.78 0h9.88l3.33 10.84L17.32 0h9.88L22.01 14.13v12.3c-2.26-.21-4.5-.44-6.71-.65z" />
+      </svg>
+    </a>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div class="lang-select">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="2" y1="12" x2="22" y2="12" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+        <select>
+          <option>English</option>
+          <option>Español</option>
+        </select>
+      </div>
+      <a href="signin.html" class="btn-signin-nav" id="nav-signin-btn">Sign In</a>
+    </div>
+  </nav>
+
+  <!-- ── Hero ───────────────────────────────── -->
+  <section class="landing-hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay-top"></div>
+    <div class="hero-overlay-bottom"></div>
+    <div class="hero-overlay-sides"></div>
+    <div class="hero-border"></div>
+
+    <div class="hero-content">
+      <h1>Unlimited movies, TV shows, and more</h1>
+      <p class="hero-cta-label">Watch anywhere. Cancel anytime.</p>
+      <p style="font-size:1rem;color:var(--text-white);margin-bottom:16px;">
+        Ready to watch? Enter your email to create or restart your membership.
+      </p>
+      <form class="hero-email-form" id="hero-form-top" onsubmit="return false;">
+        <input type="email" class="hero-email-input" id="hero-email-top" placeholder="Email address"
+          autocomplete="email" aria-label="Email address" />
+        <button type="button" class="hero-email-btn" id="hero-cta-top">
+          Get Started
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </form>
+      <p class="hero-email-error" id="hero-error-top" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ── Features ───────────────────────────── -->
+  <div class="features">
+
+    <!-- Feature 1: Enjoy on your TV -->
+    <div class="feature-section" id="feature-tv">
+      <div class="feature-text">
+        <h2>Enjoy on your TV</h2>
+        <p>Watch on Smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players, and more.</p>
+      </div>
+      <div class="feature-media">
+        <div class="tv-mockup">
+          <div class="tv-screen">
+            <img src="assets/images/poster_drama_1.png" alt="TV" onerror="this.style.display='none'" />
+            <div class="card-gradient poster-drama-1"
+              style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+              <span style="font-size:1rem;font-weight:800;color:rgba(255,255,255,0.9);">The Weight of Water</span>
+            </div>
+          </div>
+          <div class="tv-playing-badge">
+            <div class="tv-badge-art"></div>
+            <div class="tv-badge-info">
+              <div class="tv-badge-title">The Weight of Water</div>
+              <div class="tv-badge-sub">Downloading…</div>
+            </div>
+            <div class="tv-badge-anim">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 2: Download your shows -->
+    <div class="feature-section reverse" id="feature-download">
+      <div class="feature-text">
+        <h2>Download your shows to watch offline</h2>
+        <p>Save your favourites easily and always have something to watch.</p>
+      </div>
+      <div class="feature-media">
+        <div class="download-mockup">
+          <div class="dl-badge">
+            <div class="dl-badge-art"></div>
+            <div class="dl-badge-info">
+              <div class="dl-badge-title">Dark Meridian</div>
+              <div class="dl-badge-sub">Downloading…</div>
+              <div class="dl-badge-bar">
+                <div class="dl-badge-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 3: Watch everywhere -->
+    <div class="feature-section" id="feature-everywhere">
+      <div class="feature-text">
+        <h2>Watch everywhere</h2>
+        <p>Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</p>
+      </div>
+      <div class="feature-media">
+        <div class="devices-img">
+          <div class="device-tile" style="background:linear-gradient(135deg,#1a0533,#4b1c82)">
+            <div class="device-tile-label">📱 Mobile</div>
+          </div>
+          <div class="device-tile" style="background:linear-gradient(135deg,#141e30,#243b55)">
+            <div class="device-tile-label">💻 Laptop</div>
+          </div>
+          <div class="device-tile" style="background:linear-gradient(135deg,#3a1c1c,#7b3f00)">
+            <div class="device-tile-label">📺 TV</div>
+          </div>
+          <div class="device-tile" style="background:linear-gradient(135deg,#0f0c29,#302b63)">
+            <div class="device-tile-label">📱 Tablet</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 4: Kids -->
+    <div class="feature-section reverse" id="feature-kids">
+      <div class="feature-text">
+        <h2>Create profiles for kids</h2>
+        <p>Send kids on adventures with their favourite characters in a space made just for them — free with your
+          membership.</p>
+      </div>
+      <div class="feature-media">
+        <div class="kids-block">🎭</div>
+      </div>
+    </div>
+
+  </div><!-- /features -->
+
+  <!-- ── FAQ ────────────────────────────────── -->
+  <section class="faq-section" id="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-question" id="faq-q1">
+          What is Netflix?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer" id="faq-a1" role="region">
+          <div class="faq-answer-inner">
+            Netflix is a streaming service that offers a wide variety of award-winning TV shows, movies, anime,
+            documentaries, and more on thousands of internet-connected devices. You can watch as much as you want,
+            whenever you want — without a single commercial. There's always something new to discover, and new TV shows
+            and movies are added every week!
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" id="faq-q2">
+          How much does Netflix cost?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer" id="faq-a2">
+          <div class="faq-answer-inner">
+            Watch Netflix on your smartphone, tablet, Smart TV, laptop, or streaming device, all for one fixed monthly
+            fee. Plans range from ₦2,200 to ₦7,000 a month. No extra costs, no contracts.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" id="faq-q3">
+          Where can I watch?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer" id="faq-a3">
+          <div class="faq-answer-inner">
+            Watch anywhere, anytime. Sign in with your Netflix account to watch instantly on the web at netflix.com from
+            your personal computer or on any internet-connected device that offers the Netflix app, including smart TVs,
+            smartphones, tablets, streaming media players and game consoles. You can also download your favourite shows
+            with the iOS or Android app.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" id="faq-q4">
+          How do I cancel?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer" id="faq-a4">
+          <div class="faq-answer-inner">
+            Netflix is flexible. There are no pesky contracts and no commitments. You can easily cancel your account
+            online in two clicks. There are no cancellation fees — start or stop your account anytime.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" id="faq-q5">
+          What can I watch on Netflix?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer" id="faq-a5">
+          <div class="faq-answer-inner">
+            Netflix has an extensive library of feature films, documentaries, TV shows, anime, award-winning Netflix
+            originals, and more. Watch as much as you want, anytime you want.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" id="faq-q6">
+          Is Netflix good for kids?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer" id="faq-a6">
+          <div class="faq-answer-inner">
+            The Netflix Kids experience is included in your membership to give parents control while kids enjoy
+            family-friendly TV shows and movies in their own space. Kids profiles come with PIN-protected parental
+            controls that let you restrict the maturity rating of content kids can watch and block specific titles you
+            don't want kids to see.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" id="faq-q7">
+          Why am I seeing this language?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer" id="faq-a7">
+          <div class="faq-answer-inner">
+            Your browser preferences indicate English (United States) is your preferred language. You can also change
+            the language you see on Netflix by visiting the Language Preferences page.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" id="faq-q8">
+          How do I get started?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer" id="faq-a8">
+          <div class="faq-answer-inner">
+            Joining is easy. Enter your email address and you'll be on your way to creating your account. We'll help you
+            through setting up the rest.
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /faq-list -->
+
+    <!-- Second CTA inside FAQ section -->
+    <p style="font-size:1rem;color:var(--text-white);margin-bottom:16px;">
+      Ready to watch? Enter your email to create or restart your membership.
+    </p>
+    <form class="hero-email-form" id="hero-form-bottom" onsubmit="return false;" style="max-width:600px;margin:0 auto;">
+      <input type="email" class="hero-email-input" id="hero-email-bottom" placeholder="Email address"
+        autocomplete="email" aria-label="Email address" />
+      <button type="button" class="hero-email-btn" id="hero-cta-bottom">
+        Get Started
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+    </form>
+    <p class="hero-email-error" id="hero-error-bottom" aria-live="polite"></p>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────── -->
+  <footer class="footer" id="main-footer">
+    <p style="margin-bottom:20px;font-size:0.875rem;">
+      Questions? <a href="tel:0800-444-4444" style="color:var(--text-muted);text-decoration:underline;">Call
+        0800-444-4444</a>
+    </p>
+    <div class="footer-links">
+      <a href="#">FAQ</a>
+      <a href="#">Investor Relations</a>
+      <a href="#">Privacy</a>
+      <a href="#">Speed Test</a>
+      <a href="#">Help Centre</a>
+      <a href="#">Jobs</a>
+      <a href="#">Cookie Preferences</a>
+      <a href="#">Legal Notices</a>
+      <a href="#">Account</a>
+      <a href="#">Ways to Watch</a>
+      <a href="#">Corporate Information</a>
+      <a href="#">Only on Netflix</a>
+      <a href="#">Media Centre</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Do Not Sell or Share My Personal Information</a>
+    </div>
+    <div class="footer-bottom">
+      <div class="lang-select" style="display:inline-flex;margin-bottom:16px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="2" y1="12" x2="22" y2="12" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+        <select>
+          <option>English</option>
+          <option>Español</option>
+        </select>
+      </div>
+      <p>Netflix Nigeria</p>
+    </div>
+  </footer>
+
+  <script src="js/landing.js"></script>
+</body>
+
+</html>

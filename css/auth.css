@@ -1,0 +1,499 @@
+/* ================================================
+   Netflix Clone — Auth Pages CSS (Sign In / Sign Up)
+   ================================================ */
+
+.auth-page {
+  min-height: 100vh;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Background ───────────────────────────────── */
+.auth-bg {
+  position: fixed;
+  inset: 0;
+  background-image: url('../assets/images/hero_banner_1.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.35;
+  z-index: 0;
+}
+
+.auth-bg-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 1;
+}
+
+/* ── Navbar ───────────────────────────────────── */
+.auth-navbar {
+  position: relative;
+  z-index: 10;
+  padding: 20px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ── Card ─────────────────────────────────────── */
+.auth-card-wrap {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px 80px;
+}
+
+.auth-card {
+  background: rgba(0,0,0,0.75);
+  border-radius: 4px;
+  padding: 60px 68px;
+  width: 100%;
+  max-width: 460px;
+  backdrop-filter: blur(12px);
+  animation: fadeInUp 0.4s ease both;
+}
+
+.auth-card h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-white);
+  margin-bottom: 28px;
+}
+
+/* ── Form ─────────────────────────────────────── */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  position: relative;
+}
+
+.form-label {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 1;
+}
+
+.form-group.focused .form-label,
+.form-group.has-value .form-label {
+  top: 12px;
+  transform: none;
+  font-size: 0.72rem;
+  color: #8c8c8c;
+}
+
+.form-input {
+  width: 100%;
+  padding: 28px 16px 10px;
+  background: #333;
+  border: none;
+  border-bottom: 2px solid #555;
+  border-radius: 4px 4px 0 0;
+  color: var(--text-white);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.form-input:focus {
+  background: #454545;
+  border-bottom-color: #8c8c8c;
+}
+
+.form-input.error { border-bottom-color: #e87c03; }
+
+.form-error {
+  font-size: 0.78rem;
+  color: #e87c03;
+  margin-top: 6px;
+  min-height: 18px;
+  padding-left: 4px;
+}
+
+/* Password toggle */
+.form-group-pw { position: relative; }
+.pw-toggle {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 2;
+  letter-spacing: 0.5px;
+}
+.pw-toggle:hover { color: var(--text-white); }
+
+/* Checkbox */
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.form-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+
+/* Submit button */
+.auth-submit {
+  width: 100%;
+  padding: 16px;
+  background: var(--red);
+  color: var(--text-white);
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  margin-top: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-submit:hover { background: var(--red-hover); }
+
+.auth-submit.loading {
+  pointer-events: none;
+  background: #b20710;
+}
+
+.auth-submit-spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  margin: 0 auto;
+}
+
+.auth-submit.loading .auth-submit-text   { display: none; }
+.auth-submit.loading .auth-submit-spinner{ display: block; }
+
+/* Helper links */
+.auth-help {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.auth-link {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.auth-link:hover { color: var(--text-dim); text-decoration: underline; }
+
+.auth-divider { color: var(--text-muted); font-size: 0.85rem; }
+
+/* Sign-up prompt */
+.auth-signup-prompt {
+  margin-top: 60px;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.auth-signup-prompt a {
+  color: var(--text-white);
+  font-weight: 600;
+  text-decoration: none;
+  transition: text-decoration var(--transition-fast);
+}
+
+.auth-signup-prompt a:hover { text-decoration: underline; }
+
+.auth-recaptcha {
+  margin-top: 16px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.auth-recaptcha a { color: #0071eb; }
+
+/* ── Sign-Up Wizard ───────────────────────────── */
+.signup-page { min-height: 100vh; background: var(--bg-base); display: flex; flex-direction: column; }
+
+.signup-navbar {
+  padding: 18px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.signup-navbar a { font-size: 0.9rem; color: var(--text-primary); transition: color var(--transition-fast); }
+.signup-navbar a:hover { color: var(--text-white); }
+
+.signup-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 60px 20px;
+  max-width: 700px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Step indicator */
+.step-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 40px;
+}
+
+.step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4a4a4a;
+  transition: background var(--transition-base);
+}
+
+.step-dot.active   { background: var(--red); }
+.step-dot.complete { background: var(--text-white); }
+
+.step-line {
+  height: 2px;
+  width: 60px;
+  background: #333;
+  position: relative;
+  overflow: hidden;
+}
+
+.step-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--text-white);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+
+.step-line.complete::after { transform: scaleX(1); }
+
+/* Step pane */
+.signup-step {
+  display: none;
+  width: 100%;
+  animation: fadeInUp 0.3s ease both;
+}
+
+.signup-step.active { display: block; }
+
+.signup-step-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.signup-step-count {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.signup-step h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.signup-step p {
+  font-size: 1rem;
+  color: var(--text-dim);
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+.signup-form { display: flex; flex-direction: column; gap: 16px; }
+
+.signup-submit {
+  width: 100%;
+  padding: 16px;
+  background: var(--red);
+  color: var(--text-white);
+  border: none;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.signup-submit:hover { background: var(--red-hover); }
+.signup-submit svg { width: 20px; height: 20px; }
+
+/* Plan cards */
+.plan-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.plan-card {
+  border: 2px solid #444;
+  border-radius: 6px;
+  padding: 20px 16px;
+  cursor: pointer;
+  transition: border-color var(--transition-base), background var(--transition-fast);
+  position: relative;
+  text-align: center;
+}
+
+.plan-card:hover { border-color: #888; }
+
+.plan-card.selected {
+  border-color: var(--red);
+  background: rgba(229,9,20,0.08);
+}
+
+.plan-check {
+  display: none;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  background: var(--red);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 0.7rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.plan-card.selected .plan-check { display: flex; }
+
+.plan-name  { font-size: 0.85rem; font-weight: 700; color: var(--text-white); margin-bottom: 8px; }
+.plan-price { font-size: 1.3rem; font-weight: 900; color: var(--text-white); margin-bottom: 4px; }
+.plan-quality { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 6px; }
+.plan-badge {
+  display: inline-block;
+  background: linear-gradient(90deg, #e50914, #831010);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-top: 4px;
+}
+
+/* Plan comparison table */
+.plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  margin-bottom: 20px;
+}
+
+.plan-table th {
+  color: var(--text-muted);
+  padding: 8px 4px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.plan-table th:first-child { text-align: left; }
+
+.plan-table td {
+  padding: 10px 4px;
+  text-align: center;
+  color: var(--text-dim);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.plan-table td:first-child { text-align: left; }
+
+.plan-table .check-yes { color: #46d369; font-size: 1.1rem; }
+.plan-table .check-no  { color: var(--text-muted); }
+
+/* Payment fields */
+.payment-form { display: flex; flex-direction: column; gap: 14px; }
+
+.card-row { display: flex; gap: 12px; }
+.card-row .form-group { flex: 1; }
+
+.payment-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pay-icon {
+  width: 42px;
+  height: 28px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.pay-visa  { background: #1a1f71; color: #fff; }
+.pay-mc    { background: #eb001b; color: #fff; }
+.pay-amex  { background: #007bc1; color: #fff; }
+
+.secure-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.secure-notice svg { color: #46d369; flex-shrink: 0; }
+
+@media (max-width: 640px) {
+  .auth-card { padding: 40px 24px; }
+  .plan-cards { grid-template-columns: 1fr; }
+}

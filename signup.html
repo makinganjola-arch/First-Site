@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix – Sign Up</title>
+  <meta name="description" content="Create your Netflix account. Start watching today." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="signup-page" data-page="signup">
+
+  <!-- Navbar -->
+  <nav class="signup-navbar">
+    <a href="index.html" class="netflix-logo" aria-label="Netflix Home">
+      <svg height="32" viewBox="0 0 111 30" fill="#E50914" xmlns="http://www.w3.org/2000/svg">
+        <path d="M105.06 28.79c-3.41.95-6.86 1.99-10.35 3.04l-8.1-21.53v21.36c-3.41.82-6.5 1.63-9.41 2.37V0h8.98l9.48 25.11V0h9.4v28.79zM64.67 0v30c-3.06 0-6.11.04-9.06.08V0h9.06zM40.7 3.14V30c-3.05-.08-6.09-.18-9.07-.3V3.14h-6.72V0h22.59v3.14H40.7zM15.3 27.78c-3.17-.3-6.42-.65-9.6-1.08V14.48L.78 0h9.88l3.33 10.84L17.32 0h9.88L22.01 14.13v12.3c-2.26-.21-4.5-.44-6.71-.65z"/>
+      </svg>
+    </a>
+    <a href="signin.html" id="signup-signin-link">Sign In</a>
+  </nav>
+
+  <div class="signup-content">
+
+    <!-- Step Indicator -->
+    <div class="step-indicator" id="step-indicator" aria-label="Sign-up progress">
+      <div class="step-dot active" data-step="1"></div>
+      <div class="step-line" id="step-line-1"></div>
+      <div class="step-dot" data-step="2"></div>
+      <div class="step-line" id="step-line-2"></div>
+      <div class="step-dot" data-step="3"></div>
+      <div class="step-line" id="step-line-3"></div>
+      <div class="step-dot" data-step="4"></div>
+    </div>
+
+    <!-- ════ STEP 1 — Email ════ -->
+    <div class="signup-step active" id="signup-step-1">
+      <p class="signup-step-count">Step <strong>1</strong> of <strong>4</strong></p>
+      <p class="signup-step-label">Start your membership</p>
+      <h2>What's your email?</h2>
+      <p>Netflix uses email to keep your account secure and send you account-related information.</p>
+
+      <div class="signup-form">
+        <div class="form-group" id="group-signup-email">
+          <label class="form-label" for="signup-email">Email address</label>
+          <input
+            type="email"
+            class="form-input"
+            id="signup-email"
+            name="email"
+            autocomplete="email"
+            aria-describedby="signup-email-error"
+          />
+          <p class="form-error" id="signup-email-error" role="alert"></p>
+        </div>
+
+        <button class="signup-submit" id="step1-btn" type="button">
+          Next
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <p style="margin-top:24px;font-size:0.875rem;color:var(--text-muted);">
+        Already have an account? <a href="signin.html" style="color:var(--text-white);font-weight:600;">Sign in</a>.
+      </p>
+    </div>
+
+    <!-- ════ STEP 2 — Choose Plan ════ -->
+    <div class="signup-step" id="signup-step-2">
+      <p class="signup-step-count">Step <strong>2</strong> of <strong>4</strong></p>
+      <p class="signup-step-label">Choose your plan</p>
+      <h2>Pick a plan that works for you</h2>
+      <p>Downgrade or upgrade at any time.</p>
+
+      <div class="plan-cards" id="plan-cards">
+
+        <!-- Standard with ads -->
+        <div class="plan-card" data-plan="ads" id="plan-ads">
+          <div class="plan-check">✓</div>
+          <div class="plan-name">Standard<br>with ads</div>
+          <div class="plan-price">₦2,200<span style="font-size:0.8rem;font-weight:400;">/mo</span></div>
+          <div class="plan-quality">1080p</div>
+        </div>
+
+        <!-- Standard (selected by default) -->
+        <div class="plan-card selected" data-plan="standard" id="plan-standard">
+          <div class="plan-check">✓</div>
+          <div class="plan-name">Standard</div>
+          <div class="plan-price">₦4,400<span style="font-size:0.8rem;font-weight:400;">/mo</span></div>
+          <div class="plan-quality">1080p</div>
+        </div>
+
+        <!-- Premium -->
+        <div class="plan-card" data-plan="premium" id="plan-premium">
+          <div class="plan-check">✓</div>
+          <div class="plan-name">Premium</div>
+          <div class="plan-price">₦7,000<span style="font-size:0.8rem;font-weight:400;">/mo</span></div>
+          <div class="plan-quality">4K + HDR</div>
+          <div class="plan-badge">BEST VALUE</div>
+        </div>
+
+      </div>
+
+      <!-- Plan comparison table -->
+      <table class="plan-table" id="plan-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Ads</th>
+            <th>Standard</th>
+            <th>Premium</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Monthly price</td>
+            <td>₦2,200</td>
+            <td>₦4,400</td>
+            <td>₦7,000</td>
+          </tr>
+          <tr>
+            <td>Video quality</td>
+            <td>1080p</td>
+            <td>1080p</td>
+            <td>4K+HDR</td>
+          </tr>
+          <tr>
+            <td>Screens</td>
+            <td>2</td>
+            <td>2</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>Downloads</td>
+            <td class="check-no">✕</td>
+            <td class="check-yes">✓</td>
+            <td class="check-yes">✓</td>
+          </tr>
+          <tr>
+            <td>Spatial Audio</td>
+            <td class="check-no">✕</td>
+            <td class="check-no">✕</td>
+            <td class="check-yes">✓</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button class="signup-submit" id="step2-btn" type="button">
+        Next
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- ════ STEP 3 — Password ════ -->
+    <div class="signup-step" id="signup-step-3">
+      <p class="signup-step-count">Step <strong>3</strong> of <strong>4</strong></p>
+      <p class="signup-step-label">Create your account</p>
+      <h2>Create a password to start your membership</h2>
+      <p>Just a few more steps and you're done! We hate paperwork, too.</p>
+
+      <div class="signup-form">
+        <div class="form-group" id="group-signup-email-display">
+          <label class="form-label" for="signup-email-display" style="top:12px;transform:none;font-size:0.72rem;color:#8c8c8c;">Email</label>
+          <input
+            type="email"
+            class="form-input"
+            id="signup-email-display"
+            readonly
+            style="padding-top:28px;padding-bottom:10px;background:#232323;border-bottom-color:#333;cursor:default;"
+          />
+        </div>
+
+        <div class="form-group form-group-pw" id="group-signup-password">
+          <label class="form-label" for="signup-password">Add a password</label>
+          <input
+            type="password"
+            class="form-input"
+            id="signup-password"
+            name="password"
+            autocomplete="new-password"
+            aria-describedby="signup-pass-error"
+          />
+          <button type="button" class="pw-toggle" id="pw-toggle-signup" aria-label="Show password">SHOW</button>
+          <p class="form-error" id="signup-pass-error" role="alert"></p>
+        </div>
+
+        <label class="form-check" style="padding:8px 0;">
+          <input type="checkbox" id="signup-updates" name="updates" />
+          Please do not email me Netflix special offers.
+        </label>
+
+        <button class="signup-submit" id="step3-btn" type="button">
+          Next
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ════ STEP 4 — Payment ════ -->
+    <div class="signup-step" id="signup-step-4">
+      <p class="signup-step-count">Step <strong>4</strong> of <strong>4</strong></p>
+      <p class="signup-step-label">Set up payment</p>
+      <h2>Choose how to pay</h2>
+      <p>Your payment is encrypted and you can change payment methods at any time.</p>
+
+      <!-- Secure badge -->
+      <div class="secure-notice" style="margin-bottom:20px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>Secure server</span>
+      </div>
+
+      <!-- Card logos -->
+      <div class="payment-icons" id="payment-icons">
+        <div class="pay-icon pay-visa">VISA</div>
+        <div class="pay-icon pay-mc">MC</div>
+        <div class="pay-icon pay-amex">AMEX</div>
+      </div>
+
+      <!-- Payment form -->
+      <div class="payment-form" id="payment-form">
+
+        <div class="form-group" id="group-card-number">
+          <label class="form-label" for="card-number">Card number</label>
+          <input
+            type="text"
+            class="form-input"
+            id="card-number"
+            name="card-number"
+            autocomplete="cc-number"
+            inputmode="numeric"
+            maxlength="19"
+            aria-describedby="card-number-error"
+          />
+          <p class="form-error" id="card-number-error" role="alert"></p>
+        </div>
+
+        <div class="card-row">
+          <div class="form-group" id="group-card-expiry">
+            <label class="form-label" for="card-expiry">Expiry date</label>
+            <input
+              type="text"
+              class="form-input"
+              id="card-expiry"
+              name="card-expiry"
+              autocomplete="cc-exp"
+              inputmode="numeric"
+              placeholder="MM/YY"
+              maxlength="5"
+              aria-describedby="card-expiry-error"
+            />
+            <p class="form-error" id="card-expiry-error" role="alert"></p>
+          </div>
+
+          <div class="form-group" id="group-card-cvc">
+            <label class="form-label" for="card-cvc">CVV</label>
+            <input
+              type="text"
+              class="form-input"
+              id="card-cvc"
+              name="card-cvc"
+              autocomplete="cc-csc"
+              inputmode="numeric"
+              maxlength="4"
+              aria-describedby="card-cvc-error"
+            />
+            <p class="form-error" id="card-cvc-error" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="form-group" id="group-card-name">
+          <label class="form-label" for="card-name">Name on card</label>
+          <input
+            type="text"
+            class="form-input"
+            id="card-name"
+            name="card-name"
+            autocomplete="cc-name"
+            aria-describedby="card-name-error"
+          />
+          <p class="form-error" id="card-name-error" role="alert"></p>
+        </div>
+
+        <button class="signup-submit" id="step4-btn" type="button" style="margin-top:8px;font-size:1.1rem;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Start Membership
+        </button>
+
+        <p style="font-size:0.75rem;color:var(--text-muted);text-align:center;margin-top:16px;line-height:1.6;">
+          By clicking "Start Membership", you agree to our <a href="#" style="color:var(--text-muted);text-decoration:underline;">Terms of Use</a> and <a href="#" style="color:var(--text-muted);text-decoration:underline;">Privacy Statement</a>. Netflix will automatically continue your membership and charge the membership fee to your payment method until you cancel. Cancel anytime.
+        </p>
+      </div>
+    </div>
+
+  </div><!-- /signup-content -->
+
+  <!-- Footer -->
+  <footer class="footer" style="margin-top:0;padding:30px 4%;">
+    <div class="footer-links" style="margin-bottom:16px;">
+      <a href="#">FAQ</a>
+      <a href="#">Help Centre</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Privacy</a>
+      <a href="#">Cookie Preferences</a>
+      <a href="#">Corporate Information</a>
+    </div>
+    <div class="lang-select" style="display:inline-flex;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+      <select><option>English</option><option>Español</option></select>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script>
+    // Pre-fill email display on step 3 when it becomes visible
+    document.getElementById('step2-btn')?.addEventListener('click', () => {
+      const email = document.getElementById('signup-email')?.value || localStorage.getItem('netflixEmail') || '';
+      const display = document.getElementById('signup-email-display');
+      if (display) display.value = email;
+    });
+  </script>
+</body>
+</html>

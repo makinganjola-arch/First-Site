@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix – Sign In</title>
+  <meta name="description" content="Sign in to your Netflix account to start watching movies and TV shows." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-page" data-page="signin">
+
+  <!-- Background -->
+  <div class="auth-bg"></div>
+  <div class="auth-bg-overlay"></div>
+
+  <!-- Navbar -->
+  <nav class="auth-navbar">
+    <a href="index.html" class="netflix-logo" aria-label="Netflix Home">
+      <svg height="34" viewBox="0 0 111 30" fill="#E50914" xmlns="http://www.w3.org/2000/svg">
+        <path d="M105.06 28.79c-3.41.95-6.86 1.99-10.35 3.04l-8.1-21.53v21.36c-3.41.82-6.5 1.63-9.41 2.37V0h8.98l9.48 25.11V0h9.4v28.79zM64.67 0v30c-3.06 0-6.11.04-9.06.08V0h9.06zM40.7 3.14V30c-3.05-.08-6.09-.18-9.07-.3V3.14h-6.72V0h22.59v3.14H40.7zM15.3 27.78c-3.17-.3-6.42-.65-9.6-1.08V14.48L.78 0h9.88l3.33 10.84L17.32 0h9.88L22.01 14.13v12.3c-2.26-.21-4.5-.44-6.71-.65z"/>
+      </svg>
+    </a>
+  </nav>
+
+  <!-- Card -->
+  <div class="auth-card-wrap">
+    <div class="auth-card">
+      <h1>Sign In</h1>
+
+      <form class="auth-form" id="signin-form" novalidate>
+
+        <!-- Email -->
+        <div class="form-group" id="group-signin-email">
+          <label class="form-label" for="signin-email">Email or phone number</label>
+          <input
+            type="email"
+            class="form-input"
+            id="signin-email"
+            name="email"
+            autocomplete="email"
+            aria-describedby="signin-email-error"
+          />
+          <p class="form-error" id="signin-email-error" role="alert"></p>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group form-group-pw" id="group-signin-password">
+          <label class="form-label" for="signin-password">Password</label>
+          <input
+            type="password"
+            class="form-input"
+            id="signin-password"
+            name="password"
+            autocomplete="current-password"
+            aria-describedby="signin-pass-error"
+          />
+          <button type="button" class="pw-toggle" id="pw-toggle-signin" aria-label="Show password">SHOW</button>
+          <p class="form-error" id="signin-pass-error" role="alert"></p>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="auth-submit" id="signin-submit">
+          <span class="auth-submit-text">Sign In</span>
+          <span class="auth-submit-spinner"></span>
+        </button>
+
+        <!-- Remember / Help -->
+        <div class="auth-help">
+          <label class="form-check">
+            <input type="checkbox" id="remember-me" name="remember" />
+            Remember me
+          </label>
+          <a href="#" class="auth-link" id="need-help-link">Need help?</a>
+        </div>
+
+      </form><!-- /auth-form -->
+
+      <!-- Sign-up prompt -->
+      <p class="auth-signup-prompt">
+        New to Netflix? <a href="signup.html" id="signup-link">Sign up now</a>.
+      </p>
+
+      <p class="auth-recaptcha">
+        This page is protected by Google reCAPTCHA to ensure you're not a bot.
+        <a href="#">Learn more</a>.
+      </p>
+    </div><!-- /auth-card -->
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer" style="background:rgba(0,0,0,0.75);margin-top:0;padding:30px 4%;">
+    <div class="footer-links" style="margin-bottom:16px;">
+      <a href="#">FAQ</a>
+      <a href="#">Help Centre</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Privacy</a>
+      <a href="#">Cookie Preferences</a>
+      <a href="#">Corporate Information</a>
+    </div>
+    <div class="lang-select" style="display:inline-flex;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+      <select><option>English</option><option>Español</option></select>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
